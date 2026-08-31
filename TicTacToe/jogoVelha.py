@@ -24,13 +24,14 @@ def main():
         print("Jogador:", getPlayer(turno))
         
         check = input('Digite uma posição disponível [1-9]: ')
-        
+
+        #validar se as teclas digitadas são validas(1-9)
         if not check.isdigit() or not (1 <= int(check) <= 9):
             continue
             
         posicao = int(check) - 1
         
-        # Evita sobrescrever uma jogada já feita
+        #para não sobreescrever
         if game[posicao] != ' ':
             continue
 
@@ -42,7 +43,7 @@ def main():
             print(f'Jogador {getPlayer(turno)} Venceu!')
             break
             
-        # Trata o caso de empate (Velha)
+        #Se acabarem os espaçamentos (VELHA)
         if ' ' not in game:
             limparTela()
             draw(game)
@@ -53,18 +54,18 @@ def main():
 
 def win(game):
     # Horizontal
-    if game[0] != ' ' and game[0] == game[1] == game[2]: return True
-    if game[3] != ' ' and game[3] == game[4] == game[5]: return True
-    if game[6] != ' ' and game[6] == game[7] == game[8]: return True
+    if game[0]!= ' ' and game[0]==game[1]==game[2]: return True
+    if game[3]!= ' ' and game[3]==game[4]==game[5]: return True
+    if game[6]!= ' ' and game[6]==game[7]==game[8]: return True
     
     # Vertical
-    if game[0] != ' ' and game[0] == game[3] == game[6]: return True
-    if game[1] != ' ' and game[1] == game[4] == game[7]: return True
-    if game[2] != ' ' and game[2] == game[5] == game[8]: return True
+    if game[0]!= ' ' and game[0]==game[3]==game[6]: return True
+    if game[1]!= ' ' and game[1]==game[4]==game[7]: return True
+    if game[2]!= ' ' and game[2]==game[5]==game[8]: return True
     
     # Diagonal
-    if game[0] != ' ' and game[0] == game[4] == game[8]: return True
-    if game[2] != ' ' and game[2] == game[4] == game[6]: return True
+    if game[0]!= ' ' and game[0]==game[4]==game[8]: return True
+    if game[2]!= ' ' and game[2]==game[4]==game[6]: return True
 
     return False
 
