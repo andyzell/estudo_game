@@ -1,17 +1,9 @@
 import os
 import subprocess
-#   X|O|X
-#   O|X|O
-#   X|O|X
-
-#["0","1","2","3","4","5","6","7","8"]  
-# #array com 9 casas tem 8 numeros, pois o primeiro valor é zero.
-#["X","O","X","O","X","O","X","O","X"]
-import os
-import subprocess
 
 def limparTela():
     subprocess.run(['cls' if os.name == 'nt' else 'clear'], shell=True)
+
 
 def main():
     game = [' '] * 9
@@ -23,7 +15,7 @@ def main():
         draw(game)
         print("Jogador:", getPlayer(turno))
         
-        check = input('Digite uma posição disponível [1-9]: ')
+        check=input("Digite uma posição disponível [1-9]: ")
 
         #validar se as teclas digitadas são validas(1-9)
         if not check.isdigit() or not (1 <= int(check) <= 9):
@@ -51,18 +43,17 @@ def main():
             break
 
         turno = not turno
-
 def win(game):
     # Horizontal
     if game[0]!= ' ' and game[0]==game[1]==game[2]: return True
     if game[3]!= ' ' and game[3]==game[4]==game[5]: return True
     if game[6]!= ' ' and game[6]==game[7]==game[8]: return True
-    
+   
     # Vertical
     if game[0]!= ' ' and game[0]==game[3]==game[6]: return True
     if game[1]!= ' ' and game[1]==game[4]==game[7]: return True
     if game[2]!= ' ' and game[2]==game[5]==game[8]: return True
-    
+   
     # Diagonal
     if game[0]!= ' ' and game[0]==game[4]==game[8]: return True
     if game[2]!= ' ' and game[2]==game[4]==game[6]: return True
@@ -73,13 +64,14 @@ def getPlayer(turno):
     return 1 if turno else 2
 
 def draw(game):
-    print(' | '.join(game[0:3]))
-    print('-----------')
-    print(' | '.join(game[3:6]))
-    print('-----------')
     print(' | '.join(game[6:9]))
-
+    print('---------')
+    print(' | '.join(game[3:6]))
+    print('---------')
+    print(' | '.join(game[0:3]))
 
 if __name__ == "__main__":
     main()
-#implementos futuros (programa ainda não funcional!)
+
+# implementos futuros (programa ainda não funcional!)
+# pesquisar sobre PyAutoGui (controle do mouse/teclado)
