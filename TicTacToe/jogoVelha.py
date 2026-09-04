@@ -4,7 +4,6 @@ import subprocess
 def limparTela():
     subprocess.run(['cls' if os.name == 'nt' else 'clear'], shell=True)
 
-
 def main():
     game = [' '] * 9
     char = ['X', 'O']
@@ -16,8 +15,7 @@ def main():
         print("Jogador:", getPlayer(turno))
         
         check=input("Digite uma posição disponível [1-9]: ")
-
-        #validar se as teclas digitadas são validas(1-9)
+        #validar se as teclas digitadas são validas
         if not check.isdigit() or not (1 <= int(check) <= 9):
             continue
             
@@ -33,8 +31,7 @@ def main():
             limparTela()
             draw(game)
             print(f'Jogador {getPlayer(turno)} Venceu!')
-            break
-            
+            break           
         #Se acabarem os espaçamentos (VELHA)
         if ' ' not in game:
             limparTela()
@@ -43,17 +40,16 @@ def main():
             break
 
         turno = not turno
+
 def win(game):
     # Horizontal
     if game[0]!= ' ' and game[0]==game[1]==game[2]: return True
     if game[3]!= ' ' and game[3]==game[4]==game[5]: return True
     if game[6]!= ' ' and game[6]==game[7]==game[8]: return True
-   
     # Vertical
     if game[0]!= ' ' and game[0]==game[3]==game[6]: return True
     if game[1]!= ' ' and game[1]==game[4]==game[7]: return True
     if game[2]!= ' ' and game[2]==game[5]==game[8]: return True
-   
     # Diagonal
     if game[0]!= ' ' and game[0]==game[4]==game[8]: return True
     if game[2]!= ' ' and game[2]==game[4]==game[6]: return True
